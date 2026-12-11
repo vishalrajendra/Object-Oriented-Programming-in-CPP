@@ -1,0 +1,44 @@
+#include <iostream>
+using namespace std;
+class Example{
+    int a,b;
+
+    public:
+
+    void getdata(int,int);
+    void display();
+    Example operator-(Example &);
+
+};
+
+void Example::getdata(int x,int y){
+    a=x;
+    b=y;
+}
+
+void Example::display(){
+    cout<<a<<" "<<b;
+}
+Example Example::operator-(Example &E1){
+    Example S;
+
+    S.a=a-E1.a;
+    S.b=b-E1.b;
+
+    return S;
+}
+
+
+int main () {
+
+    Example E1,E2,E3;
+    E1.getdata(10,20);
+    E2.getdata(100,200);
+
+    E3=E2.operator-(E1);
+
+    E3.display();
+
+    
+return 0;
+}
